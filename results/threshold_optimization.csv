@@ -1,0 +1,6 @@
+Label,Validation positives,Validation negatives,Default threshold,Selected threshold,Default validation F1,Selected validation F1,Status
+Bagged,30,45,0.5,0.59,0.7164179104477612,0.7868852459016393,Optimized
+Loose,73,2,0.5,0.5,0.9864864864864865,0.9864864864864865,Skipped - insufficient data
+Mixed,75,0,0.5,0.5,1.0,1.0,Skipped - insufficient data
+Burnt,9,66,0.5,0.56,0.4444444444444444,0.5,Optimized
+Construction_Debris,23,52,0.5,0.34,0.5853658536585366,0.6792452830188679,Optimized

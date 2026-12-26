@@ -179,3 +179,12 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Dataset and trained model files
+Dataset.zip
+dataset/
+*.pt
+*.pth
+*.h5
+
+# Jupyter temporary files
+.ipynb_checkpoints/
