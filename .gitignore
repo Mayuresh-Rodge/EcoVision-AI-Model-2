@@ -179,12 +179,16 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
-# Dataset and trained model files
+# Ignore datasets and unnecessary model files
 Dataset.zip
 dataset/
-*.pt
 *.pth
 *.h5
+
+# Allow PyTorch weights inside the weights folder
+*.pt
+!weights/
+!weights/*.pt
 
 # Jupyter temporary files
 .ipynb_checkpoints/
