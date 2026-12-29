@@ -34,12 +34,16 @@ def load_model(path, modified_ns):
         transforms.ToTensor(),
         transforms.Normalize(mean=config["mean"], std=config["std"])
     ])
-    thresholds = torch.tensor(checkpoint["thresholds"], dtype=torch.float32)
+    thresholds = torch.tensor(
+        [0.52, 0.21, 0.92, 0.19, 0.26],
+        dtype=torch.float32
+    )
     if thresholds.shape != (5,) or not ((thresholds >= 0) & (thresholds <= 1)).all():
         raise ValueError("Invalid checkpoint thresholds.")
     return model, labels, config, transform, thresholds, checkpoint["epoch"]
 
-candidates = sorted(set(BASE.glob("ecovision_model2_best.pt")) | set(BASE.glob("EcoVision_Model2_*/ecovision_model2_best.pt")))
+candidates = [BASE / "weights" / "ecovision_model2_best.pt"]
+candidates = [p for p in candidates if p.is_file()]
 if not candidates:
     st.error("Checkpoint not found. Place ecovision_model2_best.pt beside app.py, or keep it inside your extracted EcoVision_Model2_* folder beside app.py.")
     st.stop()
