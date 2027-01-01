@@ -57,7 +57,13 @@ except Exception as error:
 
 st.sidebar.success(f"Loaded epoch {epoch} checkpoint")
 st.sidebar.caption("Runs on CPU. No training or pretrained-weight download is needed.")
-st.sidebar.write("Decision thresholds", dict(zip(labels, thresholds.tolist())))
+st.sidebar.write(
+    "Decision thresholds",
+    {
+        label: f"{float(value):.2f}"
+        for label, value in zip(labels, thresholds.tolist())
+    }
+)
 
 uploaded = st.file_uploader("Choose a photograph", type=["jpg", "jpeg", "png", "webp", "bmp", "tif", "tiff"])
 if uploaded is not None:
